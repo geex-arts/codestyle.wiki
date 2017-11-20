@@ -17,7 +17,7 @@ import { PhotoGalleryComponent } from './components/photo-gallery/photo-gallery.
     CommonModule,
     CoreModule,
     ScrollityModule,
-    RouterModule.forChild(routes),
+    RouterModule.forChild(routes)
   ],
   providers: [
     GalleryService
@@ -27,8 +27,7 @@ import { PhotoGalleryComponent } from './components/photo-gallery/photo-gallery.
     PhotoGalleryComponent
   ]
 })
-export class GalleriesModule {
-}
+export class GalleriesModule { }
 ```
 
 ## Component
