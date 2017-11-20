@@ -87,3 +87,18 @@ export class ContactsComponent {
   }
 }
 ```
+
+## Model
+
+```typescript
+
+export class Gallery {
+  public title: string;
+
+  deserialize(data: Object) {
+    this.title = data['title'];
+
+    return this;
+  }
+}
+```
