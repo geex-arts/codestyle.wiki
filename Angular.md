@@ -2,6 +2,9 @@
 
 ```typescript
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import * as _ from 'lodash';
+
+import { ContactsService } from './services/contacts.service';
 
 @Component({
   templateUrl: 'contacts.component.html',
@@ -13,6 +16,7 @@ export class ContactsComponent {
   @ViewChild('element_id') selectorLeft: ElementRef;
   @ViewChildren('elements_id') images = new QueryList<ElementRef>();
 
+  private dragging = false;
   private mouseMoveListener;
   private mouseUpListener;
 
@@ -27,6 +31,26 @@ export class ContactsComponent {
       window.addEventListener('mousemove', this.mouseMoveListener);
       window.addEventListener('mouseup', this.mouseUpListener);
     });
+  }
+
+  get decoratedTitle() {
+    return this.title.toLowerCase();
+  }
+
+  onDrag(e) {
+    if (!this.dragging) {
+      return;
+    }
+
+    e.preventDefault();
+  }
+
+  onDragEnd() {
+    if (!this.dragging) {
+      return;
+    }
+
+    this.dragging = false;
   }
 }
 ```
