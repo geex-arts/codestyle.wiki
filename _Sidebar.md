@@ -1,0 +1,1 @@
+[Module](https://github.com/geex-arts/codestyle/wiki/Angular#module>)
