@@ -1,3 +1,36 @@
+## Module
+
+```typescript
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { ScrollityModule } from 'scrollity';
+
+import { routes } from './galleries.routes';
+import { GalleriesComponent } from './components/galleries/galleries.component';
+import { CoreModule } from '../core/core.module';
+import { GalleryService } from './services/gallery';
+import { PhotoGalleryComponent } from './components/photo-gallery/photo-gallery.component';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    CoreModule,
+    ScrollityModule,
+    RouterModule.forChild(routes),
+  ],
+  providers: [
+    GalleryService
+  ],
+  declarations: [
+    GalleriesComponent,
+    PhotoGalleryComponent
+  ]
+})
+export class GalleriesModule {
+}
+```
+
 ## Component
 
 ```typescript
